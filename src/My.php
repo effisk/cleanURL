@@ -70,7 +70,7 @@ class My extends MyPlugin
             $c['apostrophe'] = $v;
         }
         if ($s->settingExists('and_word')) {
-            $c['and_word'] = trim($s->getStr('and_word', false));
+            $c['and_word'] = mb_substr(trim((string) preg_replace('/[^\p{L}\p{N} -]+/u', '', $s->getStr('and_word', false))), 0, 30);
         }
 
         return $c;

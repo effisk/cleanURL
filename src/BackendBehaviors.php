@@ -14,6 +14,7 @@ namespace Dotclear\Plugin\cleanUrl;
 
 use Dotclear\App;
 use Dotclear\Helper\Html\Form\Checkbox;
+use Dotclear\Helper\Html\Html;
 use Dotclear\Helper\Html\Form\Fieldset;
 use Dotclear\Helper\Html\Form\Input;
 use Dotclear\Helper\Html\Form\Label;
@@ -51,7 +52,7 @@ class BackendBehaviors
             $c['apostrophe'] = $v;
         }
         if ($s->settingExists('and_word')) {
-            $c['and_word'] = trim($s->getStr('and_word', false));
+            $c['and_word'] = mb_substr(trim((string) preg_replace('/[^\p{L}\p{N} -]+/u', '', $s->getStr('and_word', false))), 0, 30);
         }
 
         return $c;
@@ -99,13 +100,14 @@ class BackendBehaviors
                     (new Input('cleanUrl_and_word'))
                         ->size(12)
                         ->maxlength(30)
-                        ->value($c['and_word'])
-                        ->placeholder($and)
+                        // Dotclear's form helpers print values as given: escape them
+                        ->value(Html::escapeHTML($c['and_word']))
+                        ->placeholder(Html::escapeHTML($and))
                         ->label(new Label(__('"&" becomes:'), Label::IL_TF)),
                 ]),
                 (new Note())
                     ->class('form-note')
-                    ->text(sprintf(__('Leave empty to use the blog language\'s word: "%s".'), $and)),
+                    ->text(sprintf(__('Leave empty to use the blog language\'s word: "%s".'), Html::escapeHTML($and))),
             ])
             ->render();
 
@@ -118,7 +120,9 @@ class BackendBehaviors
         $type = App::blogWorkspace();
         $len  = isset($_POST['cleanUrl_max_length']) && is_numeric($_POST['cleanUrl_max_length']) ? (int) $_POST['cleanUrl_max_length'] : My::DEFAULTS['max_length'];
         $apo  = isset($_POST['cleanUrl_apostrophe']) && in_array($_POST['cleanUrl_apostrophe'], My::APOSTROPHE, true) ? $_POST['cleanUrl_apostrophe'] : 'remove';
-        $and  = isset($_POST['cleanUrl_and_word']) && is_string($_POST['cleanUrl_and_word']) ? mb_substr(trim($_POST['cleanUrl_and_word']), 0, 30) : '';
+        // Only letters, digits, spaces and dashes: it only ever ends up in a URL
+        $and = isset($_POST['cleanUrl_and_word']) && is_string($_POST['cleanUrl_and_word']) ? $_POST['cleanUrl_and_word'] : '';
+        $and = mb_substr(trim((string) preg_replace('/[^\p{L}\p{N} -]+/u', '', $and)), 0, 30);
 
         $ws->put('active', !empty($_POST['cleanUrl_active']), $type::NS_BOOL, 'Give new entries clean URLs');
         $ws->put('clean_typed', !empty($_POST['cleanUrl_clean_typed']), $type::NS_BOOL, 'Also clean URLs typed by hand');

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 (2026-12-03)
+
+Security review.
+
+- Security: the "&" word setting was shown back in the settings form without escaping, so HTML saved there by a blog administrator could run in the browser of whoever opened the blog parameters next (for example a super administrator). It is now escaped, and only letters, digits, spaces and dashes are kept when it is saved. Update recommended.
+- A URL is never longer than 240 characters (Dotclear's URL column holds 255): a URL typed with many parts no longer fails to save on MySQL or PostgreSQL.
+
 ## 1.0 (2026-12-03)
 
 First version.

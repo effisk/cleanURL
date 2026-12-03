@@ -17,7 +17,7 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'Clean URL',                                                // Name
         'Gives new entries and pages clean URLs: lowercase letters, digits and dashes (developed with the help of AI)', // Description
         'effisk',                                                   // Author
-        '1.0',                                                      // Version
+        '1.0.1',                                                    // Version
         [
             'requires'    => [['core', '2.36']],
             'permissions' => 'My',

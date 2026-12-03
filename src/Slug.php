@@ -32,6 +32,9 @@ class Slug
     /** Apostrophes and look-alikes. */
     private const APOSTROPHES = "/['\u{2019}\u{2018}\u{02BC}\u{2032}`\u{00B4}]/u";
 
+    /** Longest URL built (Dotclear's post_url column holds 255 characters; room is left for "-2", "-3"…). */
+    public const URL_MAX = 240;
+
     /** Original URLs typed in the admin, by post type, waiting for coreBeforePostCreate. */
     private static ?string $typed = null;
 
@@ -126,6 +129,7 @@ class Slug
      */
     public static function unique(string $url, int $id): string
     {
+        $url  = self::fit($url);
         $free = $url;
         for ($n = 2; self::taken($free, $id) && $n < 10000; $n++) {
             $free = $url . '-' . $n;
@@ -257,6 +261,23 @@ class Slug
         $s = Text::removeDiacritics(strtr($word, self::LETTERS));
 
         return trim((string) preg_replace('/[^a-z0-9]+/', '-', mb_strtolower($s)), '-');
+    }
+
+    /**
+     * Cuts a whole URL to URL_MAX characters, at a slash or a dash when possible.
+     */
+    private static function fit(string $url): string
+    {
+        if (strlen($url) <= self::URL_MAX) {
+            return $url;
+        }
+        $cut = substr($url, 0, self::URL_MAX);
+        $pos = max((int) strrpos($cut, '/'), (int) strrpos($cut, '-'));
+        if ($pos > self::URL_MAX / 2) {
+            $cut = substr($cut, 0, $pos);
+        }
+
+        return rtrim($cut, '/-');
     }
 
     private static function cut(string $s, int $max): string
