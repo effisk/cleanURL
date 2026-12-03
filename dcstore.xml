@@ -1,10 +1,10 @@
 <modules xmlns:da="http://dotaddict.org/da/">
   <module id="cleanUrl">
     <name>Clean URL</name>
-    <version>1.0</version>
+    <version>1.0.1</version>
     <author>effisk</author>
     <desc>Gives new entries and pages clean URLs: lowercase letters, digits and dashes (developed with the help of AI)</desc>
-    <file>https://github.com/effisk/cleanUrl/releases/download/1.0/plugin-cleanUrl-1.0.zip</file>
+    <file>https://github.com/effisk/cleanUrl/releases/download/1.0.1/plugin-cleanUrl-1.0.1.zip</file>
     <da:dcmin>2.36</da:dcmin>
     <da:details>https://github.com/effisk/cleanUrl</da:details>
     <da:support>https://github.com/effisk/cleanUrl/issues</da:support>
