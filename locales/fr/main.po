@@ -1,0 +1,60 @@
+# Clean URL, French translation
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+
+msgid "Clean URL"
+msgstr "URL propres"
+
+msgid "Gives new entries and pages clean URLs: lowercase letters, digits and dashes"
+msgstr "Donne aux nouveaux billets et pages des URL propres : minuscules, chiffres et tirets"
+
+msgid "Give new entries and pages clean URLs"
+msgstr "Donner des URL propres aux nouveaux billets et pages"
+
+msgid "Lowercase letters, digits and dashes only: accents become plain letters, spaces and punctuation become dashes. A URL already used gets -2, -3… Existing URLs are never changed, unless someone changes or clears the URL field of an entry."
+msgstr "Uniquement des minuscules, des chiffres et des tirets : les accents disparaissent, les espaces et la ponctuation deviennent des tirets. Une URL déjà utilisée reçoit -2, -3… Les URL existantes ne changent jamais, sauf si quelqu'un modifie ou vide le champ URL d'un billet."
+
+msgid "Also clean URLs typed by hand"
+msgstr "Nettoyer aussi les URL saisies à la main"
+
+msgid "Longest title part of a URL, in characters:"
+msgstr "Longueur maximale de la partie titre de l'URL, en caractères :"
+
+msgid "Long titles are cut between two words. 0 means no limit."
+msgstr "Les titres longs sont coupés entre deux mots. 0 : pas de limite."
+
+msgid "removed (dont-stop)"
+msgstr "supprimées (cest-la-vie)"
+
+msgid "a dash (don-t-stop)"
+msgstr "un tiret (c-est-la-vie)"
+
+msgid "Apostrophes become:"
+msgstr "Les apostrophes deviennent :"
+
+msgid "\"&\" becomes:"
+msgstr "« & » devient :"
+
+msgid "Leave empty to use the blog language's word: \"%s\"."
+msgstr "Laisser vide pour utiliser le mot de la langue du blog : « %s »."
+
+msgid "URL:"
+msgstr "URL :"
+
+msgid "unchanged"
+msgstr "inchangée"
+
+msgid "built from the title"
+msgstr "faite à partir du titre"
+
+msgid "as typed, cleaned"
+msgstr "telle que saisie, nettoyée"
+
+msgid "as typed"
+msgstr "telle que saisie"
+
+msgid "The URL could not be previewed."
+msgstr "Impossible d'afficher l'URL prévue."
