@@ -55,6 +55,13 @@ class My extends MyPlugin
         if (!App::blog()->isDefined()) {
             return $c;
         }
+        // Dotclear loads every saved setting of the blog at once. If this plugin has none
+        // for the blog, keep the defaults (off) instead of asking the database: this runs
+        // inside Dotclear's table lock when an entry is created, where MySQL refuses to
+        // read the settings table (error 1100).
+        if (!App::blog()->settings()->exists(self::id())) {
+            return $c;
+        }
         $s = self::settings();
 
         if ($s->settingExists('active')) {

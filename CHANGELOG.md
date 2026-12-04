@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 (2026-12-04)
+
+- Fix: on MySQL and MariaDB, creating an entry through another plugin (an API, an import…) failed with "Table '…setting' was not locked with LOCK TABLES (1100)" on blogs where Clean URL's settings had never been saved. Dotclear locks the entries table while it creates an entry, and Clean URL read its settings from the database at that moment. It now uses the settings Dotclear has already loaded, and stays off when none are saved. Entries created in the admin were not affected.
+
 ## 1.0.1 (2026-12-03)
 
 Security review.
