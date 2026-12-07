@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @brief Clean URL, a plugin for Dotclear 2
+ * @brief SupaCleanURL, a plugin for Dotclear 2
  *
  * @package Dotclear
  * @subpackage Plugins

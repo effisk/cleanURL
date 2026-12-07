@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @brief Clean URL, a plugin for Dotclear 2
+ * @brief SupaCleanURL, a plugin for Dotclear 2
  *
  * @package Dotclear
  * @subpackage Plugins
@@ -65,7 +65,7 @@ class BackendBehaviors
         $and  = My::AND_WORDS[$lang] ?? 'and';
 
         echo (new Fieldset('cleanUrl_params'))
-            ->legend(new Legend(__('Clean URL')))
+            ->legend(new Legend(__('SupaCleanURL')))
             ->fields([
                 (new Para())->items([
                     (new Checkbox('cleanUrl_active', $c['active']))

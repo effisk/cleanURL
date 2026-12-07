@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 use Dotclear\Helper\L10n;
 
-L10n::$locales['Clean URL'] = 'URL propres';
+L10n::$locales['SupaCleanURL'] = 'SupaCleanURL';
 L10n::$locales['Gives new entries and pages clean URLs: lowercase letters, digits and dashes'] = 'Donne aux nouveaux billets et pages des URL propres : minuscules, chiffres et tirets';
 L10n::$locales['Give new entries and pages clean URLs'] = 'Donner des URL propres aux nouveaux billets et pages';
 L10n::$locales['Lowercase letters, digits and dashes only: accents become plain letters, spaces and punctuation become dashes. A URL already used gets -2, -3… Existing URLs are never changed, unless someone changes or clears the URL field of an entry.'] = 'Uniquement des minuscules, des chiffres et des tirets : les accents disparaissent, les espaces et la ponctuation deviennent des tirets. Une URL déjà utilisée reçoit -2, -3… Les URL existantes ne changent jamais, sauf si quelqu\'un modifie ou vide le champ URL d\'un billet.';

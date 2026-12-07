@@ -1,6 +1,6 @@
 <modules xmlns:da="http://dotaddict.org/da/">
   <module id="cleanUrl">
-    <name>Clean URL</name>
+    <name>SupaCleanURL</name>
     <version>1.0.2</version>
     <author>effisk</author>
     <desc>Gives new entries and pages clean URLs: lowercase letters, digits and dashes (developed with the help of AI)</desc>

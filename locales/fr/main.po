@@ -1,12 +1,12 @@
-# Clean URL, French translation
+# SupaCleanURL, French translation
 msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: fr\n"
 
-msgid "Clean URL"
-msgstr "URL propres"
+msgid "SupaCleanURL"
+msgstr "SupaCleanURL"
 
 msgid "Gives new entries and pages clean URLs: lowercase letters, digits and dashes"
 msgstr "Donne aux nouveaux billets et pages des URL propres : minuscules, chiffres et tirets"

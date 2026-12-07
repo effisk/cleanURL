@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @brief Clean URL, a plugin for Dotclear 2
+ * @brief SupaCleanURL, a plugin for Dotclear 2
  *
  * Gives new entries and pages clean URLs: lowercase letters, digits and
  * dashes, with no accents, spaces or punctuation, and never a duplicate.
@@ -14,10 +14,10 @@
  */
 if (isset($this) && is_object($this) && method_exists($this, 'registerModule') && isset($this->id) && is_string($this->id)) {
     $this->registerModule(
-        'Clean URL',                                                // Name
+        'SupaCleanURL',                                             // Name
         'Gives new entries and pages clean URLs: lowercase letters, digits and dashes (developed with the help of AI)', // Description
         'effisk',                                                   // Author
-        '1.0.2',                                                    // Version
+        '1.0.3',                                                    // Version
         [
             'requires'    => [['core', '2.36']],
             'permissions' => 'My',

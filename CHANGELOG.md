@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 (2026-12-07)
+
+- The plugin is now called SupaCleanURL (it was called Clean URL), so it is not mistaken for another Dotclear plugin with a similar name. Nothing else changes: same plugin ID, same settings, same behaviour.
+- README: a note that SupaCleanURL is not the cleanURLs plugin.
+
 ## 1.0.2 (2026-12-04)
 
 - Fix: on MySQL and MariaDB, creating an entry through another plugin (an API, an import…) failed with "Table '…setting' was not locked with LOCK TABLES (1100)" on blogs where Clean URL's settings had never been saved. Dotclear locks the entries table while it creates an entry, and Clean URL read its settings from the database at that moment. It now uses the settings Dotclear has already loaded, and stays off when none are saved. Entries created in the admin were not affected.

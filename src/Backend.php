@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @brief Clean URL, a plugin for Dotclear 2
+ * @brief SupaCleanURL, a plugin for Dotclear 2
  *
  * @package Dotclear
  * @subpackage Plugins
@@ -25,7 +25,7 @@ class Backend
     public static function init(): bool
     {
         // Dead but useful code (for l10n)
-        __('Clean URL');
+        __('SupaCleanURL');
         __('Gives new entries and pages clean URLs: lowercase letters, digits and dashes');
 
         return self::status(My::checkContext(My::BACKEND));

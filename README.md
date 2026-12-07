@@ -1,10 +1,12 @@
-# Clean URL
+# SupaCleanURL
 
 A Dotclear 2 plugin that gives new entries and pages **clean URLs**: lowercase letters, digits and dashes only, and never a URL that another entry already has.
 
 This plugin was developed with the help of AI.
 
-| Title | Dotclear's URL | With Clean URL |
+**Not to be confused with [cleanURLs](https://github.com/JcDenis/cleanURLs)**, another Dotclear plugin with a similar name and purpose. They are two separate plugins, by different authors. Until version 1.0.2, SupaCleanURL was called Clean URL; its plugin ID is still `cleanUrl`.
+
+| Title | Dotclear's URL | With SupaCleanURL |
 |---|---|---|
 | `Crème Brûlée: Don't Panic & More — Part 2!` | `Crème-Brûlée:-Don-t-Panic-More-—-Part-2!` | `creme-brulee-dont-panic-and-more-part-2` |
 | `Straße, Œuvre & Łódź` | `Straße,-Œuvre-Łódź` | `strasse-oeuvre-and-lodz` |
@@ -18,7 +20,7 @@ This plugin was developed with the help of AI.
 ## Install
 
 1. Install the zip from *System settings → Plugins → Add plugins from a package*, or copy the `cleanUrl` folder into your `plugins` folder.
-2. In *Blog → Blog parameters*, open **Clean URL**, tick *Give new entries and pages clean URLs* and save.
+2. In *Blog → Blog parameters*, open **SupaCleanURL**, tick *Give new entries and pages clean URLs* and save.
 
 ## What it does
 
@@ -39,7 +41,7 @@ In the post and page editors, the URL the entry will get is shown under the titl
 
 ## Settings
 
-In *Blog → Blog parameters → Clean URL*, per blog:
+In *Blog → Blog parameters → SupaCleanURL*, per blog:
 
 | Setting | Default |
 |---|---|
@@ -64,11 +66,13 @@ AGPL-3.0. See [LICENSE](LICENSE).
 
 Plugin Dotclear 2 qui donne aux nouveaux billets et pages des **URL propres** : uniquement des minuscules, des chiffres et des tirets, et jamais une URL déjà utilisée.
 
-- Désactivé après installation : on l'active blog par blog dans *Blog → Paramètres du blog → URL propres*.
+- Désactivé après installation : on l'active blog par blog dans *Blog → Paramètres du blog → SupaCleanURL*.
 - Les accents disparaissent (`é` → `e`, `ß` → `ss`…), `&` devient « et » (selon la langue du blog), les apostrophes sont supprimées ou remplacées par un tiret, tout le reste devient un tiret. Les titres longs sont coupés entre deux mots (80 caractères par défaut, réglable).
 - Une URL déjà prise reçoit `-2`, `-3`… Les URL saisies à la main sont nettoyées aussi (option).
 - Les URL existantes ne changent jamais, sauf si quelqu'un modifie ou vide le champ URL d'un billet.
 - L'URL prévue s'affiche sous le titre pendant la saisie.
 - S'applique aussi aux billets créés par d'autres plugins ou outils (imports…).
+
+**À ne pas confondre avec [cleanURLs](https://github.com/JcDenis/cleanURLs)**, un autre plugin Dotclear au nom et au but proches. Ce sont deux plugins distincts, d'auteurs différents. Jusqu'à la version 1.0.2, SupaCleanURL s'appelait Clean URL ; son identifiant reste `cleanUrl`.
 
 Plugin développé avec l'aide de l'IA.
